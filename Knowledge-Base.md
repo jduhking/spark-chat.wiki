@@ -112,5 +112,60 @@ export const { incremented } = counterSlice.actions
 export default counterSlice.reducer
 ```
 
+Now we need to set up our Redux store, which is a one time thing for our application
 
+1. Create a folder in src called app
+2. Inside app, create a file called store.ts
 
+src directory should look like this:
+
+```
+└── src/
+    ├── app/
+    │   └── store.ts
+    └── features/
+        └── counter /
+            └── counter-slice.ts
+```
+
+Inside store.ts we're going to import a function called configureStore from redux toolkit as well as our reducers
+
+```ts
+import { configureStore } from '@reduxjs/toolkit'
+import counterReducer from '.../features/counter/counter-slice'
+```
+
+Next we're going to add the following code:
+
+```ts
+export const store = configureStore({
+   reducer: {
+      counter: counterReducer,
+   },
+})
+```
+
+Next we want to export some types that are based on our store itself
+
+```ts
+export type AppDispatch = typeof store.dispatch 
+export type RootState = ReturnType<typeof store.getState>
+```
+> We're taking the store's dispatch function, asking typescript its type and exporting it
+> We're basically using typescripts' inference to figure out as much as possible for better code readability
+
+The whole code for store.ts should look like this:
+
+```ts
+import { configureStore } from '@reduxjs/toolkit'
+import counterReducer from '../features/counter/counter-slice'
+
+export const store = configureStore({
+   reducer: {
+     counter: counterReducer,
+   },
+})
+
+export type AppDispatch = typeof store.dispatch
+export type RootState = ReturnType<typeof store.getState>
+```
