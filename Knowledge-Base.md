@@ -169,3 +169,72 @@ export const store = configureStore({
 export type AppDispatch = typeof store.dispatch
 export type RootState = ReturnType<typeof store.getState>
 ```
+
+Finally, in our app entry point, in our example main.tsx, we want to import Provider from react-redux and our store.
+It should look something similar to this
+
+```tsx
+// main.tsx
+
+import React from 'react'
+import ReactDOM from 'react-dom'
+import { Provider } from 'react-redux'
+import { store } from './app/store'
+import './index.css'
+import App from './App'
+
+ReactDOM.render(
+  <React.StrictMode>
+   <Provider store={store}>
+      <App />
+   </Provider>
+  </React.StrictMode>
+  document.getElementById('root')
+)
+```
+
+Finally, inside app folder, create a file called hooks.ts.
+This is a new pattern recommended for people using typescript. Why?
+React Redux has hooks, and there are typescript types that say how those hooks work.
+However, those hooks don't know anything about the specific state or dispatch capabilities in our own application. 
+So its best to create predefined versions of those react - redux hooks that already know the right types for our state and our dispatch.
+
+So inside hooks.ts lets add the following code:
+
+```ts
+import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
+import { RootState, AppDispatch } from './store'
+
+export const useAppDispatch = () => useDispatch<AppDispatch>();
+export const useAppSelector: TypedUserSelectorHook<RootState> = useSelector;
+```
+So what we've essentially done is defined pretyped versions of useDispatch, and useSelector hooks.
+
+So now wherever we want to use our counter, lets implement it
+
+Here's an example in a file called App.tsx
+
+```ts
+import React from 'react'
+import { useAppDispatch, useAppSelector } from './app/hooks'
+import { incremented } from './features/counter/counter-slice'
+
+function App() {
+
+   const count = useAppSelector((state) => state.counter.value)
+
+   return (
+   <div>
+      <p>
+        <button> 
+           count is: {count}
+        </button>
+      </p>
+   </div>
+   )
+}
+```
+
+Now if we install Redux DevTools browser extension, we should be able to view to state change history.
+
+Congrats for setting up Redux Toolkit!
