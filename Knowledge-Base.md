@@ -1,11 +1,13 @@
 
-Welcome to the spark-chat knowledge base
+# Welcome to the spark-chat knowledge base
 
-# Redux Toolkit
-
+# Redux Toolkit 
+<details open>
+<summary></summary>
+<br />
 Spark Chat uses redux toolkit to manage state
 
-### Documentation
+## Documentation
 - [Redux Toolkit Docs](https://redux-toolkit.js.org/)
 
 - This is a great video on how to write modern redux
@@ -238,3 +240,26 @@ function App() {
 Now if we install Redux DevTools browser extension, we should be able to view to state change history.
 
 Congrats for setting up Redux Toolkit!
+
+</details>
+
+# Web Sockets
+<details open>
+<summary></summary>
+<br />
+Web sockets are a technology that makes it possible to open a two-way interactive communication session between a user's browser and a server.
+
+## Interfaces
+
+There are 3 main interfaces
+
+1. **WebSocket**
+This is the primary interface for connecting to a WebSocket server and then sending and receiving data on the connection
+
+2. **Close Event**
+The event sent by the WebSocket object when the connection closes
+
+3. **MessageEvent** 
+The event sent by the WebSocket object when a message is received from the server
+
+</details>
